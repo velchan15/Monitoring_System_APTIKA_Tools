@@ -72,7 +72,8 @@ export default function OpdDetailPage() {
     const fetchApps = async () => {
       setIsLoading(true);
       try {
-        const res = await fetch("http://localhost:3001/api/applications");
+        const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+        const res = await fetch(`${API_URL}/api/applications`);
         if (!res.ok) throw new Error("Gagal mengambil data dari server");
         
         const jsonRes = await res.json();

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { X, Globe, Server, Building2, Loader2, ChevronDown } from "lucide-react";
+import { API_URL } from "@/lib/api";
 
 interface AddApplicationModalProps {
   isOpen: boolean;
@@ -31,7 +32,7 @@ export function AddApplicationModal({ isOpen, onClose, onSuccess }: AddApplicati
       setIsDropdownOpen(false);
       setError("");
 
-      fetch("http://localhost:3001/api/applications")
+      fetch(`${API_URL}/api/applications`)
         .then(res => res.json())
         .then(json => {
           const data = json.data || json;
@@ -57,16 +58,16 @@ export function AddApplicationModal({ isOpen, onClose, onSuccess }: AddApplicati
     setError("");
 
     try {
-      const res = await fetch("http://localhost:3001/api/applications", {
+      const res = await fetch(`${API_URL}/api/applications`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
-          url,
-          status: "ONLINE",
-          departmentCode: departmentCode.toLowerCase().replace(/\s+/g, ''),
-          isActive: true
-        }),
+        name,
+        url,
+        status: "ONLINE",
+        departmentCode: departmentCode.toLowerCase().replace(/\s+/g, ''),
+        isActive: true
+          }),
       });
 
       if (!res.ok) {
